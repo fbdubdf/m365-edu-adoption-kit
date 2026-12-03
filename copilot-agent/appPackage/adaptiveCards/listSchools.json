@@ -1,0 +1,88 @@
+{
+    "type": "AdaptiveCard",
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "version": "1.5",
+    "body": [
+        {
+            "type": "Container",
+            "$data": "${$root}",
+            "items": [
+                {
+                    "type": "TextBlock",
+                    "text": "${name}",
+                    "weight": "Bolder",
+                    "size": "Medium",
+                    "wrap": true
+                },
+                {
+                    "type": "TextBlock",
+                    "text": "${if(level == 'elementary', '초등학교', if(level == 'middle', '중학교', if(level == 'high', '고등학교', level)))} · 라이선스 ${licensedUsers}명",
+                    "isSubtle": true,
+                    "spacing": "None",
+                    "wrap": true
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${status == 'leading'}",
+                    "text": "선도 (챔피언)",
+                    "color": "Good",
+                    "weight": "Bolder",
+                    "spacing": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${status == 'growing'}",
+                    "text": "성장",
+                    "color": "Accent",
+                    "weight": "Bolder",
+                    "spacing": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${status == 'stalled'}",
+                    "text": "정체",
+                    "color": "Warning",
+                    "weight": "Bolder",
+                    "spacing": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${status == 'not_started'}",
+                    "text": "미시작",
+                    "color": "Attention",
+                    "weight": "Bolder",
+                    "spacing": "Small"
+                },
+                {
+                    "type": "FactSet",
+                    "$when": "${suppressed != true}",
+                    "facts": [
+                        {
+                            "title": "활성률",
+                            "value": "${if(activeRate == null, '-', concat(formatNumber(activeRate, 1), '%'))}"
+                        },
+                        {
+                            "title": "습관화율",
+                            "value": "${if(habitualRate == null, '-', concat(formatNumber(habitualRate, 1), '%'))}"
+                        },
+                        {
+                            "title": "전주 대비",
+                            "value": "${if(trendDelta == null, '-', concat(if(trendDelta > 0, '+', ''), formatNumber(trendDelta, 1), '%p'))}"
+                        },
+                        {
+                            "title": "1인당 프롬프트",
+                            "value": "${if(promptsPerActiveUser == null, '-', formatNumber(promptsPerActiveUser, 1))}"
+                        }
+                    ]
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${suppressed == true}",
+                    "text": "비공개(k 미만): 라이선스 사용자가 적어 개인을 알아볼 수 있으므로 비율과 상태를 숨겼습니다.",
+                    "isSubtle": true,
+                    "wrap": true
+                }
+            ]
+        }
+    ]
+}

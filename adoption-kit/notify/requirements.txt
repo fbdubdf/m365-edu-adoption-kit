@@ -1,0 +1,4 @@
+# notify/ (Teams Workflows weekly digest). digest.py itself uses only the Python standard
+# library; these are for the tests. Kept separate from adoption-kit/requirements.txt.
+jsonschema>=4.23,<5
+pytest>=8.3,<10

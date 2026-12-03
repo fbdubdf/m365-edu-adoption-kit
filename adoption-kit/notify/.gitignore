@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+docs/.render-card.tmp.html
+# real webhook URLs live outside the repo (see README); never commit env files here
+*.env
+.env*

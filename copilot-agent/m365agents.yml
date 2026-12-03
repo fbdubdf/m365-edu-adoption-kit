@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://aka.ms/m365-agents-toolkits/v1.12/yaml.schema.json
+# Lifecycle for the "Copilot 도입 코치 (Adoption Coach)" declarative agent.
+# Based on the Microsoft 365 Agents Toolkit 1.1.18 declarative-agent template.
+# Visit https://aka.ms/teamsfx-actions for details on actions.
+#
+# Offline (no sign-in):  atk validate --manifest-file appPackage/manifest.json --env dev
+#                        atk package --env dev
+# Needs Microsoft 365 sign-in and a tenant with custom app upload enabled:
+#                        atk provision --env dev   /   atk publish --env dev
+version: v1.12
+
+environmentFolderPath: ./env
+
+# Triggered when 'atk provision' is executed
+provision:
+  # Registers the app in Teams Developer Portal and writes its id to env/.env.{env}
+  - uses: teamsApp/create
+    with:
+      name: copilot-adoption-coach${{APP_NAME_SUFFIX}}
+    writeToEnvironmentFile:
+      teamsAppId: TEAMS_APP_ID
+
+  # --- API key variant only (see appPackage/ai-plugin.apikey.json) -------------------
+  # Uncomment to register the API key in the Microsoft Enterprise token store.
+  # The toolkit prompts for the key (or reads ADOPTIONAPI_KEY from env/.env.dev.user)
+  # and writes the registration id, which ai-plugin.apikey.json references.
+  # - uses: apiKey/register
+  #   with:
+  #     name: adoptionApiKey
+  #     appId: ${{TEAMS_APP_ID}}
+  #     primaryClientSecret: ${{SECRET_ADOPTIONAPI_KEY}}
+  #     apiSpecPath: ./appPackage/apiSpecificationFile/openapi.apikey.yaml
+  #   writeToEnvironmentFile:
+  #     registrationId: ADOPTIONAPI_KEY_REGISTRATION_ID
+  # ------------------------------------------------------------------------------------
+
+  # Build app package with latest env values
+  - uses: teamsApp/zipAppPackage
+    with:
+      manifestPath: ./appPackage/manifest.json
+      outputZipPath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      outputFolder: ./appPackage/build
+
+  # Validate the zip with Developer Portal validation rules (needs sign-in)
+  - uses: teamsApp/validateAppPackage
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+
+  # Upload the package to the app registration created above
+  - uses: teamsApp/update
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+
+  # Sideload the agent into Microsoft 365 Copilot for the signed-in user
+  - uses: copilotAgent/publish
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      scope: ${{AGENT_SCOPE}}
+    writeToEnvironmentFile:
+      titleId: M365_TITLE_ID
+      appId: M365_APP_ID
+      shareLink: SHARE_LINK
+
+# Triggered when 'atk publish' is executed (submits to the tenant app catalog;
+# a Teams/AI administrator must approve it in the admin center)
+publish:
+  - uses: teamsApp/zipAppPackage
+    with:
+      manifestPath: ./appPackage/manifest.json
+      outputZipPath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      outputFolder: ./appPackage/build
+  - uses: teamsApp/validateAppPackage
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+  - uses: teamsApp/update
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+  - uses: copilotAgent/publish
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      scope: tenant
+    writeToEnvironmentFile:
+      titleId: M365_PUBLISHED_TITLE_ID
+      appId: M365_PUBLISHED_APP_ID
+projectId: 00000000-0000-0000-0000-000000000000

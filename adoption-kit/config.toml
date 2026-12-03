@@ -1,0 +1,45 @@
+# Copilot 도입 지표 키트 설정
+# 값을 바꾸면 서버를 다시 시작하면 된다(집계 저장소는 다시 만들 필요 없음).
+# 단, [privacy] k 값은 ingest 때 저장소에 적용되므로 바꾸면 ingest를 다시 실행한다.
+
+[district]
+name = "울산(가상) 교육청 데모"
+
+[privacy]
+# 학교·학교급 셀의 최소 인원(라이선스 사용자 수). 이보다 작으면 비율을 숨긴다.
+k_anonymity = 10
+
+[habitual]
+# 습관화(PLAN 정의) = 최근 window_days일 중 활성 일수 >= ceil(window_days x days_per_week / 7)
+# 기본: 28일 중 8일 이상(주 2회). Copilot v2 D28 보고서의 "Active Usage Days for all apps"를 쓴다.
+# 기간(period) 값과 관계없이 이 창으로 재고, 기간 창 안에서 활성인 사용자만 센다.
+window_days = 28
+days_per_week = 2
+
+[status]
+# 상태 분류 임계값(퍼센트). 평가 순서: not_started -> stalled -> leading -> growing
+not_started_active_below = 5.0
+stalled_habitual_below = 15.0
+stalled_consecutive_declines = 2
+# 주간 하락으로 볼 최소 폭(퍼센트포인트). 소수 인원 변동에 의한 잡음을 거른다.
+decline_min_pp = 0.5
+leading_active_min = 60.0
+leading_habitual_min = 35.0
+
+[training_gap]
+# M365 앱 보고서에서 Word·Excel·PowerPoint를 쓴 라이선스 사용자 비율이 높고
+# Copilot 활성률과의 차이가 큰 학교를 "연수 공백"으로 본다.
+m365_doc_active_min = 60.0
+gap_min_pp = 35.0
+
+[insights]
+# 인사이트 항목 하나에 넣을 학교 ID 최대 개수
+max_school_ids = 10
+
+[api]
+# IP당 분당 요청 수(메모리 내 고정 창). 0이면 끔.
+rate_limit_per_minute = 120
+# CORS는 기본으로 끔. 필요한 출처만 적는다. 예: ["https://example.com"]
+cors_origins = []
+# 리버스 프록시 뒤에서 실제 IP 헤더를 신뢰할 때만 설정. 예: "CF-Connecting-IP"
+trusted_client_ip_header = ""

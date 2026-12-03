@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "schoolId": "ES-012",
+      "name": "가람누리초등학교",
+      "level": "elementary",
+      "licensedUsers": 48,
+      "activeRate": 72.9,
+      "habitualRate": 41.7,
+      "promptsPerActiveUser": 31.4,
+      "trendDelta": 4.2,
+      "status": "leading",
+      "suppressed": false
+    },
+    {
+      "schoolId": "MS-007",
+      "name": "누리솔중학교",
+      "level": "middle",
+      "licensedUsers": 36,
+      "activeRate": 30.6,
+      "habitualRate": 8.3,
+      "promptsPerActiveUser": 9.2,
+      "trendDelta": -5.1,
+      "status": "stalled",
+      "suppressed": false
+    },
+    {
+      "schoolId": "ES-031",
+      "name": "바다마루초등학교",
+      "level": "elementary",
+      "licensedUsers": 6,
+      "activeRate": null,
+      "habitualRate": null,
+      "promptsPerActiveUser": null,
+      "trendDelta": null,
+      "status": null,
+      "suppressed": true
+    },
+    {
+      "schoolId": "HS-004",
+      "name": "한별고등학교",
+      "level": "high",
+      "licensedUsers": 62,
+      "activeRate": 3.2,
+      "habitualRate": 0.0,
+      "promptsPerActiveUser": 2.5,
+      "trendDelta": 0.0,
+      "status": "not_started",
+      "suppressed": false
+    }
+  ],
+  "total": 4
+}

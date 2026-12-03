@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "type": "stalled",
+      "schoolIds": [
+        "MS-007",
+        "MS-011"
+      ],
+      "title_ko": "중학교 2곳 사용 정체",
+      "detail_ko": "최근 2주 연속 활성 비율이 내려갔고 습관화 비율이 15% 아래입니다.",
+      "action_ko": "학교별 오피스아워를 2주간 주 1회 열고, 공문 요약 시나리오로 15분 실습을 합니다."
+    },
+    {
+      "type": "champion",
+      "schoolIds": [
+        "ES-012"
+      ],
+      "title_ko": "챔피언 후보 1곳",
+      "detail_ko": "활성 72.9%, 습관화 41.7%로 선도 기준을 넘었습니다.",
+      "action_ko": "담당 교사를 챔피언으로 위촉해 다음 달 동료 연수 사례 발표를 맡깁니다."
+    },
+    {
+      "type": "training_gap",
+      "schoolIds": [
+        "MS-007",
+        "HS-004",
+        "HS-009"
+      ],
+      "title_ko": "Excel·PowerPoint 활용 공백",
+      "detail_ko": "Word·Outlook 대비 Excel·PowerPoint의 Copilot 활성 비율이 절반 이하입니다.",
+      "action_ko": "성적 처리 전 Excel 데이터 정리 시나리오 연수를 우선 편성합니다."
+    },
+    {
+      "type": "not_started",
+      "schoolIds": [
+        "HS-004"
+      ],
+      "title_ko": "미시작 학교 1곳",
+      "detail_ko": "라이선스 62개 중 활성 비율이 5% 미만입니다.",
+      "action_ko": "라이선스 배정과 계정 준비 상태를 확인하고 첫 연수 일정을 잡습니다."
+    }
+  ]
+}

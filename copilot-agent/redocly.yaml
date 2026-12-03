@@ -1,0 +1,15 @@
+extends:
+  - recommended
+rules:
+  # Every operation must describe itself for the Copilot orchestrator.
+  operation-description: error
+  operation-operationId: error
+  operation-summary: error
+  operation-4xx-response: error
+  operation-2xx-response: error
+  parameter-description: error
+  tag-description: error
+  info-contact: error
+  info-license: error
+  no-server-example.com: error
+  no-unused-components: error

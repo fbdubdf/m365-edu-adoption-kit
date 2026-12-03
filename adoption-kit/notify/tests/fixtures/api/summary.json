@@ -1,0 +1,14 @@
+{
+  "district": "울산(가상) 교육청 데모",
+  "period": "D28",
+  "generatedAt": "2026-10-29T00:21:08Z",
+  "dataMode": "synthetic",
+  "schoolCount": 120,
+  "licensedUsers": 5570,
+  "activeUsers": 2634,
+  "activeRate": 47.3,
+  "habitualRate": 21.4,
+  "promptsPerActiveUser": 18.2,
+  "weekOverWeekDelta": 1.8,
+  "kAnonymity": 10
+}

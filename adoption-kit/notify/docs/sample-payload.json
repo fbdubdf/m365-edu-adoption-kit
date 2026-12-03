@@ -1,0 +1,568 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "type": "AdaptiveCard",
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "version": "1.5",
+        "lang": "ko",
+        "fallbackText": "주간 Copilot 도입 요약 (최근 28일): 활성률 47.3%, 습관화율 21.4%, 정체 17곳, 챔피언 9곳.",
+        "body": [
+          {
+            "type": "Container",
+            "style": "emphasis",
+            "bleed": true,
+            "items": [
+              {
+                "type": "TextBlock",
+                "text": "주간 Copilot 도입 요약",
+                "wrap": true,
+                "size": "Large",
+                "weight": "Bolder"
+              },
+              {
+                "type": "TextBlock",
+                "text": "울산(가상) 교육청 데모 · 최근 28일 · 2026-10-29 집계",
+                "wrap": true,
+                "isSubtle": true,
+                "spacing": "None"
+              },
+              {
+                "type": "TextBlock",
+                "text": "합성(가상) 데이터 데모입니다. 실제 학교·교직원 정보가 아닙니다.",
+                "wrap": true,
+                "size": "Small",
+                "color": "Warning",
+                "spacing": "Small"
+              }
+            ]
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Medium",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성률",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "47.3%",
+                    "wrap": true,
+                    "size": "ExtraLarge",
+                    "weight": "Bolder",
+                    "spacing": "None"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 +1.8%p",
+                    "wrap": true,
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Good"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "stretch",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "습관화율",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "21.4%",
+                    "wrap": true,
+                    "size": "ExtraLarge",
+                    "weight": "Bolder",
+                    "spacing": "None"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "28일 중 8일 이상",
+                    "wrap": true,
+                    "size": "Small",
+                    "spacing": "None",
+                    "isSubtle": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 사용자",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "2,634명",
+                    "wrap": true,
+                    "size": "ExtraLarge",
+                    "weight": "Bolder",
+                    "spacing": "None"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 5,570명",
+                    "wrap": true,
+                    "size": "Small",
+                    "spacing": "None",
+                    "isSubtle": true
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "stretch",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "1인당 프롬프트",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "18.2",
+                    "wrap": true,
+                    "size": "ExtraLarge",
+                    "weight": "Bolder",
+                    "spacing": "None"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "학교 120곳",
+                    "wrap": true,
+                    "size": "Small",
+                    "spacing": "None",
+                    "isSubtle": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "정체 학교 TOP 3 (전체 17곳, 하락 폭 큰 순)",
+            "wrap": true,
+            "size": "Medium",
+            "weight": "Bolder",
+            "color": "Warning",
+            "separator": true,
+            "spacing": "Medium"
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "누리솔중학교",
+                    "wrap": true,
+                    "weight": "Bolder"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 36명",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true,
+                    "spacing": "None"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "auto",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 30.6% · 습관화 8.3%",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 −5.1%p",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Attention"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "솔바람고등학교",
+                    "wrap": true,
+                    "weight": "Bolder"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 54명",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true,
+                    "spacing": "None"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "auto",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 38.9% · 습관화 16.7%",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 −3.7%p",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Attention"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "다솜언덕초등학교",
+                    "wrap": true,
+                    "weight": "Bolder"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 22명",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true,
+                    "spacing": "None"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "auto",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 27.3% · 습관화 4.5%",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 ±0.0%p",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Default"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "챔피언 학교 TOP 3 (전체 9곳, 습관화율 높은 순)",
+            "wrap": true,
+            "size": "Medium",
+            "weight": "Bolder",
+            "color": "Good",
+            "separator": true,
+            "spacing": "Medium"
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "가람누리초등학교",
+                    "wrap": true,
+                    "weight": "Bolder"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 48명",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true,
+                    "spacing": "None"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "auto",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 72.9% · 습관화 47.9%",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 +4.2%p",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Default"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "하늘빛중학교",
+                    "wrap": true,
+                    "weight": "Bolder"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 41명",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true,
+                    "spacing": "None"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "auto",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 68.3% · 습관화 41.5%",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 +1.1%p",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Default"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ColumnSet",
+            "spacing": "Small",
+            "columns": [
+              {
+                "type": "Column",
+                "width": "stretch",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "새벽별고등학교",
+                    "wrap": true,
+                    "weight": "Bolder"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "라이선스 63명",
+                    "wrap": true,
+                    "size": "Small",
+                    "isSubtle": true,
+                    "spacing": "None"
+                  }
+                ]
+              },
+              {
+                "type": "Column",
+                "width": "auto",
+                "verticalContentAlignment": "Center",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "활성 61.9% · 습관화 36.5%",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small"
+                  },
+                  {
+                    "type": "TextBlock",
+                    "text": "전주 대비 −0.8%p",
+                    "wrap": true,
+                    "horizontalAlignment": "Right",
+                    "size": "Small",
+                    "spacing": "None",
+                    "color": "Default"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "이번 주 할 일 3가지",
+            "wrap": true,
+            "size": "Medium",
+            "weight": "Bolder",
+            "color": "Accent",
+            "separator": true,
+            "spacing": "Medium"
+          },
+          {
+            "type": "TextBlock",
+            "text": "**1. 중학교 3곳: 사용이 정체됨**",
+            "wrap": true,
+            "spacing": "Small"
+          },
+          {
+            "type": "TextBlock",
+            "text": "학교마다 챔피언 교사 1~2명을 정하고 2주에 한 번 30분 오피스아워를 여세요.",
+            "wrap": true,
+            "size": "Small",
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "**2. 고등학교 2곳: 라이선스는 있지만 사용이 시작되지 않음**",
+            "wrap": true,
+            "spacing": "Small"
+          },
+          {
+            "type": "TextBlock",
+            "text": "학교장 명의로 왜 쓰는지를 담은 시작 안내를 보내고, 학교별 첫 30분 실습을 잡으세요.",
+            "wrap": true,
+            "size": "Small",
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "**3. 고등학교 2곳: 앱은 쓰지만 Copilot은 덜 씀**",
+            "wrap": true,
+            "spacing": "Small"
+          },
+          {
+            "type": "TextBlock",
+            "text": "PowerPoint 수업 자료 초안, Excel 설문 요약을 15분씩 묶은 시나리오 연수를 운영합니다.",
+            "wrap": true,
+            "size": "Small",
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "학교 단위 집계입니다. 라이선스 사용자 k=10명 미만 학교는 비율을 숨깁니다.",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "separator": true,
+            "spacing": "Medium"
+          },
+          {
+            "type": "TextBlock",
+            "text": "개인 교직원·학생 데이터는 담지 않습니다.",
+            "wrap": true,
+            "size": "Small",
+            "isSubtle": true,
+            "spacing": "None"
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.OpenUrl",
+            "title": "대시보드 열기",
+            "url": "https://adoption.example.com/"
+          }
+        ]
+      }
+    }
+  ]
+}

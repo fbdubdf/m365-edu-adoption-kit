@@ -1,0 +1,30 @@
+{
+  "name": "copilot-adoption-coach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Microsoft 365 Copilot declarative agent 'Copilot 도입 코치 (Adoption Coach)' with an API plugin over the read-only adoption metrics API (synthetic demo data).",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "gen:apikey": "node scripts/make-apikey-variant.mjs",
+    "lint:openapi": "redocly lint appPackage/apiSpecificationFile/openapi.yaml appPackage/apiSpecificationFile/openapi.apikey.yaml --config redocly.yaml",
+    "check:openapi-toolkit": "node scripts/validate-openapi-toolkit.cjs",
+    "validate:manifest": "atk validate --manifest-file appPackage/manifest.json --env dev",
+    "package": "atk package --env dev",
+    "validate:schemas": "node scripts/validate-schemas.mjs",
+    "check:track-a": "node scripts/compare-track-a.mjs",
+    "validate": "npm run gen:apikey && npm run lint:openapi && npm run check:openapi-toolkit && npm run validate:manifest && npm run package && npm run validate:schemas && npm run check:track-a"
+  },
+  "devDependencies": {
+    "@microsoft/m365agentstoolkit-cli": "^1.1.18",
+    "@redocly/cli": "^2.72.0",
+    "adaptive-expressions": "^4.23.3",
+    "adaptivecards": "^3.0.6",
+    "adaptivecards-templating": "^2.3.1",
+    "ajv": "^8.20.0",
+    "ajv-draft-04": "^1.0.0",
+    "ajv-formats": "^3.0.1",
+    "js-yaml": "^5.5.0",
+    "markdown-it": "^14.1.0"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "schoolId": "MS-007",
+      "name": "누리솔중학교",
+      "level": "middle",
+      "licensedUsers": 36,
+      "activeRate": 30.6,
+      "habitualRate": 8.3,
+      "promptsPerActiveUser": 9.2,
+      "trendDelta": -5.1,
+      "status": "stalled",
+      "suppressed": false
+    },
+    {
+      "schoolId": "HS-012",
+      "name": "솔바람고등학교",
+      "level": "high",
+      "licensedUsers": 54,
+      "activeRate": 38.9,
+      "habitualRate": 16.7,
+      "promptsPerActiveUser": 12.4,
+      "trendDelta": -3.7,
+      "status": "stalled",
+      "suppressed": false
+    },
+    {
+      "schoolId": "ES-041",
+      "name": "다솜언덕초등학교",
+      "level": "elementary",
+      "licensedUsers": 22,
+      "activeRate": 27.3,
+      "habitualRate": 4.5,
+      "promptsPerActiveUser": 6.8,
+      "trendDelta": 0.0,
+      "status": "stalled",
+      "suppressed": false
+    }
+  ],
+  "total": 17
+}

@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.30",
+    "version": "1.0.0",
+    "id": "${{TEAMS_APP_ID}}",
+    "developer": {
+        "name": "${{DEVELOPER_NAME}}",
+        "websiteUrl": "${{DEVELOPER_WEBSITE_URL}}",
+        "privacyUrl": "${{PRIVACY_URL}}",
+        "termsOfUseUrl": "${{TERMS_URL}}"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Copilot 도입 코치${{APP_NAME_SUFFIX}}",
+        "full": "Copilot 도입 코치 (Adoption Coach) for 교육청·학교"
+    },
+    "description": {
+        "short": "교육청·학교 Copilot 도입 지표를 읽고 다음 단계를 계획하는 에이전트",
+        "full": "Copilot 도입 코치는 교육청과 학교의 Microsoft 365 Copilot 담당자가 학교별 도입 지표(활성 비율, 습관화 비율, 추세, 상태)를 읽고 정체 학교와 챔피언 학교를 찾고, 챔피언 네트워크·시나리오 기반 연수·오피스아워·리더 메시지 같은 다음 단계를 계획하도록 돕는 선언형 에이전트입니다. 모든 수치는 읽기 전용 도입 지표 API에서 가져오며, 학교 단위 k-익명 집계만 다룹니다. 개인 교사·학생 데이터는 다루지 않습니다. 공개 데모의 학교와 숫자는 모두 합성 데이터입니다. A declarative agent that helps education-office and school Copilot leads read school-level adoption metrics and plan next steps. Demo data is synthetic."
+    },
+    "accentColor": "#2563EB",
+    "supportsChannelFeatures": "tier1",
+    "permissions": [
+        "identity"
+    ],
+    "copilotAgents": {
+        "declarativeAgents": [
+            {
+                "id": "adoptionCoach",
+                "file": "declarativeAgent.json"
+            }
+        ]
+    },
+    "validDomains": [
+        "adoption.example.com"
+    ]
+}

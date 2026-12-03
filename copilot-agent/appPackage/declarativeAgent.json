@@ -1,0 +1,65 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+    "version": "v1.9",
+    "id": "adoptionCoach",
+    "name": "Copilot 도입 코치 (Adoption Coach)",
+    "description": "교육청·학교 Copilot 담당자가 학교별 도입 지표(활성·습관화·추세)를 읽고, 정체 학교와 챔피언 학교를 찾고, 연수·챔피언·오피스아워 같은 다음 단계를 계획하도록 돕습니다. 학교 단위 집계만 다루며 개인·학생 데이터는 다루지 않습니다. Helps education-office and school Copilot leads read school-level adoption metrics and plan next steps. Demo data is synthetic.",
+    "instructions": "$[file('instruction.txt')]",
+    "disclaimer": {
+        "text": "이 데모의 학교와 숫자는 모두 합성(가상) 데이터입니다. 학교 단위 집계만 다루며 개인·학생 정보는 다루지 않습니다. All schools and numbers in this demo are synthetic."
+    },
+    "capabilities": [
+        {
+            "name": "WebSearch",
+            "sites": [
+                { "url": "https://adoption.microsoft.com" },
+                { "url": "https://learn.microsoft.com/en-us/microsoft-365" },
+                { "url": "https://learn.microsoft.com/ko-kr/microsoft-365" },
+                { "url": "https://learn.microsoft.com/en-us/training" }
+            ]
+        }
+    ],
+    "conversation_starters": [
+        {
+            "title": "전체 도입 현황",
+            "text": "최근 28일 교육청 전체 Copilot 도입 현황을 요약해 줘"
+        },
+        {
+            "title": "정체 학교",
+            "text": "이번 달 Copilot 사용이 정체된 학교를 알려 줘"
+        },
+        {
+            "title": "챔피언 학교의 공통점",
+            "text": "챔피언 학교 3곳과 그 학교들의 공통점은?"
+        },
+        {
+            "title": "중학교 습관화 순위",
+            "text": "중학교만 습관화 비율 순으로 보여 줘"
+        },
+        {
+            "title": "다음 달 연수 우선순위",
+            "text": "다음 달 연수 우선순위를 제안해 줘"
+        },
+        {
+            "title": "미시작 학교 첫 단계",
+            "text": "아직 Copilot을 시작하지 않은 학교와 첫 단계 지원 방안을 알려 줘"
+        },
+        {
+            "title": "교장단 보고 요약",
+            "text": "교장단 회의에 낼 Copilot 도입 현황 5줄 요약을 써 줘"
+        },
+        {
+            "title": "시나리오 연수 자료",
+            "text": "교직원 업무에 맞는 Copilot 시나리오 연수 자료를 Scenario Library에서 찾아 줘",
+            "depends_on": [
+                { "name": "capabilities", "id": "WebSearch" }
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "adoptionMetrics",
+            "file": "ai-plugin.json"
+        }
+    ]
+}

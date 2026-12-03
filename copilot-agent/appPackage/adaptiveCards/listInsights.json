@@ -1,0 +1,71 @@
+{
+    "type": "AdaptiveCard",
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "version": "1.5",
+    "body": [
+        {
+            "type": "Container",
+            "$data": "${$root}",
+            "items": [
+                {
+                    "type": "TextBlock",
+                    "$when": "${type == 'stalled'}",
+                    "text": "정체",
+                    "color": "Warning",
+                    "weight": "Bolder",
+                    "size": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${type == 'champion'}",
+                    "text": "챔피언",
+                    "color": "Good",
+                    "weight": "Bolder",
+                    "size": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${type == 'training_gap'}",
+                    "text": "연수 공백",
+                    "color": "Accent",
+                    "weight": "Bolder",
+                    "size": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "$when": "${type == 'not_started'}",
+                    "text": "미시작",
+                    "color": "Attention",
+                    "weight": "Bolder",
+                    "size": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "text": "${title_ko}",
+                    "weight": "Bolder",
+                    "size": "Medium",
+                    "spacing": "None",
+                    "wrap": true
+                },
+                {
+                    "type": "TextBlock",
+                    "text": "${detail_ko}",
+                    "wrap": true
+                },
+                {
+                    "type": "TextBlock",
+                    "text": "권장 조치: ${action_ko}",
+                    "wrap": true,
+                    "spacing": "Small"
+                },
+                {
+                    "type": "TextBlock",
+                    "text": "대상 학교 ${count(schoolIds)}곳",
+                    "isSubtle": true,
+                    "size": "Small",
+                    "spacing": "Small"
+                }
+            ]
+        }
+    ]
+}

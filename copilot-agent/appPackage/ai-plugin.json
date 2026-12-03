@@ -1,0 +1,149 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "Copilot 도입 지표",
+    "namespace": "adoptionmetrics",
+    "description_for_human": "교육청·학교 Copilot 도입 지표(학교 단위 집계, 합성 데모 데이터)를 조회합니다.",
+    "description_for_model": "Read-only access to Microsoft 365 Copilot adoption metrics for a Korean education office (교육청) and its schools. All results are school-level aggregates; the API never returns individual teacher, staff or student data. Use these functions for every number you report: district totals (getSummary), school lists filtered by level and adoption status (listSchools), one school's detail with app breadth, weekly trend and recommendations (getSchool), and pre-computed insights about stalled, champion, training-gap and not-started schools (listInsights). Rates (activeRate, habitualRate, appBreadth values) are already percentages from 0 to 100 with one decimal: do not multiply them by 100. trendDelta and weekOverWeekDelta are percentage-point changes (1.8 = +1.8%p). When suppressed is true the school has fewer than k licensed users and its rates and status are null on purpose: show them as hidden and never estimate them. Error code school_breakdown_unavailable means the source reports conceal user names, so only the district summary exists. dataMode 'synthetic' means the demo data is fictional and the user must be told so. Default period is D28 (last 28 days); D7, D90 and D180 are also allowed. School levels: elementary=초등학교, middle=중학교, high=고등학교. Status: leading=선도/챔피언, growing=성장, stalled=정체, not_started=미시작.",
+    "privacy_policy_url": "${{PRIVACY_URL}}",
+    "legal_info_url": "${{TERMS_URL}}",
+    "functions": [
+        {
+            "name": "getSummary",
+            "description": "Get district-wide Copilot adoption totals for a period: schoolCount, licensedUsers, activeUsers, activeRate, habitualRate, promptsPerActiveUser, weekOverWeekDelta, kAnonymity and dataMode. Call this for overall questions (전체 현황, 요약, 보고) and to learn whether the data is synthetic.",
+            "states": {
+                "responding": {
+                    "description": "getSummary returns one district summary object.",
+                    "instructions": [
+                        "Rates are already percentages (0-100): add a % sign without multiplying. Show weekOverWeekDelta with a sign and %p.",
+                        "State the period used and, if dataMode is synthetic, say that the numbers are synthetic demo data.",
+                        "If the response has an error field, show the error message and do not invent numbers."
+                    ]
+                }
+            },
+            "capabilities": {
+                "confirmation": {
+                    "type": "None",
+                    "isNonConsequential": true
+                },
+                "security_info": {
+                    "data_handling": [
+                        "GetPublicData"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "listSchools",
+            "description": "List schools with adoption metrics. Filters: level (all, elementary, middle, high), status (all, leading, growing, stalled, not_started). Sorting: sort (activeRate, habitualRate, trendDelta, name) with order (asc, desc). limit 1-50. Examples: stalled schools -> status=stalled, sort=trendDelta, order=asc; champion schools -> status=leading, sort=habitualRate, order=desc; middle schools by habitual rate -> level=middle, sort=habitualRate, order=desc.",
+            "states": {
+                "responding": {
+                    "description": "listSchools returns items (schools) and total (matches before limit).",
+                    "instructions": [
+                        "Show a table with school name, level, active rate (%), habitual rate (%), trend (%p) and status, using Korean labels for level and status.",
+                        "For schools with suppressed=true, show the rates and status as '비공개(k 미만)' and never estimate them.",
+                        "If total is larger than the number of items, say how many schools matched in total."
+                    ]
+                }
+            },
+            "capabilities": {
+                "confirmation": {
+                    "type": "None",
+                    "isNonConsequential": true
+                },
+                "response_semantics": {
+                    "data_path": "$.items",
+                    "properties": {
+                        "title": "$.name",
+                        "subtitle": "$.status"
+                    },
+                    "static_template": {
+                        "file": "adaptiveCards/listSchools.json"
+                    }
+                },
+                "security_info": {
+                    "data_handling": [
+                        "GetPublicData"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "getSchool",
+            "description": "Get one school's adoption detail by schoolId: the list metrics plus appBreadth (share of active users in Word, Excel, PowerPoint, Outlook, Teams, OneNote), weekly active-rate trend and Korean recommendations (recommendations_ko). Find the schoolId with listSchools or listInsights first. Use it to compare champion schools or explain why a school is stalled.",
+            "states": {
+                "responding": {
+                    "description": "getSchool returns one school with appBreadth, weekly and recommendations_ko.",
+                    "instructions": [
+                        "Describe the weekly trend in words (rising, flat, falling) and name the strongest and weakest apps from appBreadth.",
+                        "Only claim patterns that the returned numbers show; label anything else as a hypothesis.",
+                        "Respect suppressed=true: do not estimate hidden rates."
+                    ]
+                }
+            },
+            "capabilities": {
+                "confirmation": {
+                    "type": "None",
+                    "isNonConsequential": true
+                },
+                "security_info": {
+                    "data_handling": [
+                        "GetPublicData"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "listInsights",
+            "description": "List pre-computed adoption insights for a period (limit 1-20). Each item has type (stalled, champion, training_gap, not_started), schoolIds, title_ko, detail_ko and action_ko. Call this first when the user asks what to do next, training priorities (연수 우선순위), or where support is needed.",
+            "states": {
+                "responding": {
+                    "description": "listInsights returns items, each an insight with a recommended action.",
+                    "instructions": [
+                        "Group the insights by type and turn action_ko into concrete next steps with an owner, a deadline and the metric to check next.",
+                        "Link adoption practices (champions, scenario-based training, office hours, leader communication) to the Copilot Success Kit when relevant."
+                    ]
+                }
+            },
+            "capabilities": {
+                "confirmation": {
+                    "type": "None",
+                    "isNonConsequential": true
+                },
+                "response_semantics": {
+                    "data_path": "$.items",
+                    "properties": {
+                        "title": "$.title_ko",
+                        "subtitle": "$.action_ko"
+                    },
+                    "static_template": {
+                        "file": "adaptiveCards/listInsights.json"
+                    }
+                },
+                "security_info": {
+                    "data_handling": [
+                        "GetPublicData"
+                    ]
+                }
+            }
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "OpenApi",
+            "auth": {
+                "type": "None"
+            },
+            "spec": {
+                "url": "apiSpecificationFile/openapi.yaml",
+                "progress_style": "ShowUsage"
+            },
+            "run_for_functions": [
+                "getSummary",
+                "listSchools",
+                "getSchool",
+                "listInsights"
+            ]
+        }
+    ]
+}

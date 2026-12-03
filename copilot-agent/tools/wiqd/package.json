@@ -1,0 +1,9 @@
+{
+  "name": "wiqd-runner",
+  "private": true,
+  "description": "Isolated Work IQ Dev Tools (wiqd) install. wiqd needs Node >= 24.15; the project itself runs on Node 22, so a local Node 24 comes from the npm 'node' package. Run: PATH=\"$PWD/node_modules/.bin:$PATH\" wiqd --no-banner agent validate --path ../.. --env dev",
+  "dependencies": {
+    "@microsoft/wiqd": "0.21.0",
+    "node": "24.18.0"
+  }
+}

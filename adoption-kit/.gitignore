@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# 생성물: 합성 데이터, 집계 저장소, 보고서
+data/
+out/
+# 비밀값: HMAC 키, 인증서, 환경 파일
+.secrets/
+*.key
+*.pem
+*.pfx
+.env
+.env.*

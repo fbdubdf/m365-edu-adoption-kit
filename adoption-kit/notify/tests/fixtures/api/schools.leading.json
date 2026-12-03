@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "schoolId": "ES-012",
+      "name": "가람누리초등학교",
+      "level": "elementary",
+      "licensedUsers": 48,
+      "activeRate": 72.9,
+      "habitualRate": 47.9,
+      "promptsPerActiveUser": 31.4,
+      "trendDelta": 4.2,
+      "status": "leading",
+      "suppressed": false
+    },
+    {
+      "schoolId": "MS-003",
+      "name": "하늘빛중학교",
+      "level": "middle",
+      "licensedUsers": 41,
+      "activeRate": 68.3,
+      "habitualRate": 41.5,
+      "promptsPerActiveUser": 27.0,
+      "trendDelta": 1.1,
+      "status": "leading",
+      "suppressed": false
+    },
+    {
+      "schoolId": "HS-002",
+      "name": "새벽별고등학교",
+      "level": "high",
+      "licensedUsers": 63,
+      "activeRate": 61.9,
+      "habitualRate": 36.5,
+      "promptsPerActiveUser": 22.6,
+      "trendDelta": -0.8,
+      "status": "leading",
+      "suppressed": false
+    }
+  ],
+  "total": 9
+}
