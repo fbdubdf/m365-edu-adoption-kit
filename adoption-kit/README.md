@@ -16,7 +16,8 @@ education office, and a read-only JSON API that a Copilot declarative agent can 
 
 ## Why
 
-Rolling out a platform is the easy part; getting staff to keep using it is the work. For an education office, the questions are always the
+Rolling out a platform is the easy part; getting staff to keep using it is the work. When I rolled
+Google Workspace out to 200+ schools in Ulsan, the questions from the education office were always the
 same: *which schools are actually using it, which ones stalled, and what do we do next week?*
 Answering that for Copilot takes two things:
 
@@ -243,7 +244,7 @@ config.toml thresholds, k, rate limit, CORS
 한국어 대시보드, 인쇄용 교육청 보고서(A4), Copilot 에이전트가 부를 수 있는 읽기 전용 API(OpenAPI 3.0.3)를 제공합니다.
 
 **왜.** 도입은 측정과 거버넌스입니다. 지표 정의가 매주 같아야 추세를 믿을 수 있고, 교직원 계정에서 나온 데이터이므로
-개인을 알아볼 수 없게 처리해야 합니다.
+개인을 알아볼 수 없게 처리해야 합니다. 울산 200여 개 학교에 Google Workspace를 정착시킨 경험을 Copilot에 옮긴 결과물입니다.
 
 **지금 상태.** Graph 문서와 같은 열 이름의 합성 데이터(가상 학교 200곳, 교직원만, 학생 없음)와 모의 Graph 서버로 끝까지 검증했습니다.
 실제 테넌트로는 아직 돌려 보지 않았습니다. 자동 테스트 129개가 통과합니다.
